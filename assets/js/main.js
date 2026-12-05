@@ -50,6 +50,20 @@ const EMAIL = "myd22@mails.tsinghua.edu.cn";
     });
   }
 
+  // ---------- news scroller: frosted edges only where there is more content ----------
+  const newsScroll = document.getElementById("news-scroll");
+  if (newsScroll) {
+    const updateNewsScroll = () => {
+      const canUp = newsScroll.scrollTop > 2;
+      const canDown = newsScroll.scrollHeight - newsScroll.scrollTop - newsScroll.clientHeight > 2;
+      newsScroll.classList.toggle("can-up", canUp);
+      newsScroll.classList.toggle("can-down", canDown);
+    };
+    updateNewsScroll();
+    newsScroll.addEventListener("scroll", updateNewsScroll, { passive: true });
+    window.addEventListener("resize", updateNewsScroll);
+  }
+
   // ---------- highlight the current section in the navigation ----------
   const anchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const sections = anchors

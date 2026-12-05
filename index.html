@@ -46,6 +46,7 @@
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
 <nav class="topnav" aria-label="Main navigation">
@@ -114,6 +115,9 @@
 
   <section class="section" id="news">
     <h2>News</h2>
+    <!-- 固定高度的滚动区：只露出最近几条，向下滚动看更早的；上下交界处是磨砂渐隐 -->
+    <div class="news-scroller">
+    <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="News, scroll for older items">
     <ul class="news-list">
       <!-- TODO: 核对录用通知的月份 -->
       <li><span class="news-date">2026-11</span><span><a href="https://arxiv.org/abs/2607.28391" target="_blank" rel="noopener">TacWAM</a> is accepted to <b>AAAI 2027</b>.</span></li>
@@ -128,11 +132,44 @@
       <li><span class="news-date">2026-02</span><span>WorldArena is released on <a href="https://arxiv.org/abs/2602.08971" target="_blank" rel="noopener">arXiv</a> with a public <a href="https://world-arena.ai/" target="_blank" rel="noopener">leaderboard</a>.</span></li>
       <li><span class="news-date">2025-09</span><span>LongScape is released on <a href="https://arxiv.org/abs/2509.21790" target="_blank" rel="noopener">arXiv</a>.</span></li>
     </ul>
+    </div>
+    <div class="news-fade news-fade--top" aria-hidden="true"></div>
+    <div class="news-fade news-fade--bottom" aria-hidden="true"></div>
+    <div class="news-more" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></div>
+    </div>
   </section>
 
   <section class="section" id="publications">
     <h2>Publications</h2>
-    <p class="pub-note">Full list on <a href="https://scholar.google.com/citations?user=UNb9wTcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>. <span class="me">Yiding Ma</span> is highlighted.</p>
+    <p class="pub-note">Selected = most-cited works on <a href="https://scholar.google.com/citations?user=UNb9wTcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>. <span class="me">Yiding Ma</span> is highlighted.</p>
+
+    <h3 class="subheading">Selected</h3>
+    <!-- 代表作：按 Google Scholar 引用量选取（2026-12：WorldArena 74 次，WorldArena 2.0 19 次）。
+         换论文时改卡片里的链接、文字和图片即可。 -->
+    <div class="featured">
+      <a class="featured-card" href="https://arxiv.org/abs/2602.08971" target="_blank" rel="noopener">
+        <span class="featured-thumb">
+          <img src="assets/images/publications/worldarena.jpg" alt="" width="1200" height="644" loading="lazy">
+        </span>
+        <span class="featured-body">
+          <span class="featured-venue"><span class="venue venue--journal">AI Open</span> 2026</span>
+          <span class="featured-title">WorldArena: A Unified Benchmark for Evaluating Perception and Functional Utility of Embodied World Models</span>
+          <span class="featured-desc">A unified benchmark that scores embodied world models on both perceptual quality and functional utility, evaluated across 14 representative models.</span>
+        </span>
+      </a>
+      <a class="featured-card" href="https://arxiv.org/abs/2605.17912" target="_blank" rel="noopener">
+        <span class="featured-thumb">
+          <img src="assets/images/publications/worldarena2.jpg" alt="" width="1200" height="736" loading="lazy">
+        </span>
+        <span class="featured-body">
+          <span class="featured-venue">arXiv preprint, 2026</span>
+          <span class="featured-title">WorldArena 2.0: Extending Embodied World Model Benchmarking on Modality, Functionality and Platform</span>
+          <span class="featured-desc">Extends the benchmark along three axes: modality (vision to visuotactile), functionality (offline evaluation to online RL) and platform (simulator to real world).</span>
+        </span>
+      </a>
+    </div>
+
+    <h3 class="subheading">All publications</h3>
 
     <div class="pub-list">
 
